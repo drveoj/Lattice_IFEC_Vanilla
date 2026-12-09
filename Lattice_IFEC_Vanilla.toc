@@ -1,0 +1,20 @@
+## Interface: 11509, 16001
+## Title: Lattice IFEC: Vanilla Soundtracks
+## Notes: Vanilla soundtracks for the in-flight console: twelve tracks.
+## Author: DrVeoj
+## Version: 1.2.0
+## X-Category: Interface Enhancements
+# The sites' projects: the packager uploads to each one named here.
+## X-Curse-Project-ID: 1667750
+
+# A HARD DEPENDENCY. Without Lattice this addon is a hundred and fifty
+# megabytes that do nothing at all - there is no console to play it in -
+# so the client should say so in the addon list rather than load it into
+# silence. Disabling Lattice disables this with it, which is right.
+#
+# It is a load-order guarantee as well, but nothing depends on that: the
+# registration handshake in Content.lua works whichever loads first, and
+# has to, because a pack installed later arrives after login.
+## Dependencies: Lattice
+
+Content.lua

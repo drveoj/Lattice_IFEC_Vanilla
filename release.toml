@@ -1,0 +1,38 @@
+# Release settings for addon-release (drveoj/addon-release).
+# `addon-release sync` writes .github/workflows/release.yml from this.
+
+name = "Vanilla Soundtracks"
+toc = "Lattice_IFEC_Vanilla.toc"
+markdown = "CHANGELOG.md"
+# The .toc is generated from pack.json, so bump writes the version into both.
+version_json = "pack.json"
+
+[github]
+repo = "drveoj/Lattice_IFEC_Vanilla"
+account = "drveoj"
+branch = "main"
+
+[workflow]
+file = "release.yml"
+# As Lattice: -l skips @localization@ replacement. There are no translations.
+packager_args = "-l"
+# The masters are in git-lfs; the cut audio is built from them on GitHub.
+lfs = true
+build = [
+    "sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null",
+    "git clone -q --depth 1 https://github.com/drveoj/Lattice .lattice",
+    "python3 .lattice/Tools/content.py .",
+    # Content.lua, the .toc and CREDITS.txt are generated too. Built here, they
+    # must match what was committed, or the release isn't what was tagged.
+    "git diff --exit-code --stat",
+]
+ship = ["Media/Audio"]
+
+# Public text: Joe approves the wording. The bug channel is Lattice's.
+[discord]
+heading = "**Lattice: {name} {version} - {date} is out**"
+footer = [
+    "CurseForge, Wago and WoWInterface can take a while to approve and publish a new version. If you can't wait, grab it from GitHub: <https://github.com/drveoj/Lattice_IFEC_Vanilla/releases/tag/v{version}>",
+    "",
+    "Found a bug? Type /lattice errors in game, copy what it shows and post it in <#1539206693756604466>.",
+]

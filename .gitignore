@@ -1,0 +1,8 @@
+# The cut audio is derived and not reproducible: ffmpeg's Ogg muxer stamps a
+# random stream serial into every piece, so a rebuild from the same masters is
+# byte-different. Lattice's Tools/content.py rebuilds it; the release workflow
+# builds it on GitHub and packages it from there.
+Media/Audio/
+
+# Lattice, cloned by the release workflow for Tools/content.py.
+.lattice/

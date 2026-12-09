@@ -1,0 +1,20 @@
+package-as: Lattice_IFEC_Vanilla
+
+manual-changelog:
+    filename: CHANGELOG.md
+    markup-type: markdown
+
+ignore:
+    - Source
+    - docs
+    - .github
+    - .claude
+    - .lattice
+    - pack.json
+    - release.toml
+    # Developer notes, not for someone looking in their AddOns folder.
+    - README.md
+    - .gitattributes
+    - .gitignore
+
+enable-nolib-creation: no
