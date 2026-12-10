@@ -6,6 +6,8 @@
 ## X-Category: Interface Enhancements
 # The sites' projects: the packager uploads to each one named here.
 ## X-Curse-Project-ID: 1667750
+## X-Wago-ID: rN4kwvGD
+## X-WoWI-ID: 27195
 
 # A HARD DEPENDENCY. Without Lattice this addon is a hundred and fifty
 # megabytes that do nothing at all - there is no console to play it in -
